@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - Chatable Web Demo</title>
+  <style>
+    /* Reset & Basic Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body { background: #f5f5f5; color: #333; line-height: 1.6; }
+
+    /* Header / Hero */
+    header {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?crop=entropy&cs=tinysrgb&fit=max&w=1200') no-repeat center center/cover;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    header h1 { font-size: 3rem; text-shadow: 2px 2px 6px rgba(0,0,0,0.6); }
+    header p { font-size: 1.2rem; margin-top: 1rem; text-shadow: 1px 1px 4px rgba(0,0,0,0.6); }
+    header button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    header button:hover { background: #388E3C; }
+
+    /* Main Content */
+    main { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+
+    /* About Section */
+    .about { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 50px; align-items: center; }
+    .about img { flex: 1; max-width: 300px; border-radius: 10px; }
+    .about-text {
+      flex: 2;
+      padding-left: 20px; /* Add space between image and text */
+    }
+
+    /* Skills Section */
+    .skills { margin-bottom: 50px; }
+    .skills h2 { text-align: center; color: #4CAF50; margin-bottom: 20px; font-size: 2rem; }
+    .skill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .skill { background: white; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); font-weight: bold; }
+
+    /* Contact Section */
+    .contact { text-align: center; margin-top: 50px; }
+    .contact input, .contact textarea {
+      padding: 10px; width: 300px; max-width: 90%; margin: 5px 0; border-radius: 5px; border: 1px solid #ccc;
+    }
+    .contact button { padding: 10px 20px; border: none; background: #4CAF50; color: white; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    .contact button:hover { background: #388E3C; }
+
+    /* Footer */
+    footer { text-align: center; padding: 20px; background: #333; color: white; margin-top: 50px; }
+
+    /* Popup Ad */
+    #promo {
+      position: fixed; bottom: 20px; right: 20px; background: #4CAF50; color: white;
+      padding: 15px 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      display: none; z-index: 1000;
+    }
+    #promo button { margin-left: 10px; padding: 5px 10px; background: white; color: #4CAF50; border: none; border-radius: 5px; cursor: pointer; }
+
+    /* Responsive Fix for About Section */
+    @media (max-width: 768px) {
+      .about {
+        flex-direction: column;  /* Stack image and text vertically on mobile */
+        text-align: center;       /* Center text below image */
+      }
+      .about-text {
+        padding-left: 0;         /* Remove side padding when stacked */
+        margin-top: 20px;        /* Add space above text */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Hero -->
+  <header>
+    <h1>Jane Doe</h1>
+    <p>Web Developer & Designer | Chatable Web Demo</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </header>
+
+  <main>
+    <!-- About -->
+    <section class="about" id="about">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&w=400" alt="Profile Image">
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>Hello! I'm Jane, a passionate web developer and graphic designer. I specialize in creating clean, modern websites and digital products that look professional and perform flawlessly. I love turning ideas into interactive websites and bringing creative visions to life.</p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills">
+      <h2>My Skills</h2>
+      <div class="skill-list">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Graphic Design</div>
+        <div class="skill">UI/UX</div>
+        <div class="skill">GitHub</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required><br>
+        <input type="email" placeholder="Your Email" required><br>
+        <textarea placeholder="Your Message" rows="5" required></textarea><br>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Jane Doe | Designed by Chatable Web
+  </footer>
+
+  <!-- Popup Ad -->
+  <div id="promo">
+    Purchase this website for $100! Email ecable629@gmail.com for more info. 
+    <button onclick="document.getElementById('promo').style.display='none'">Close</button>
+  </div>
+
+  <script>
+    // Show popup after 3 seconds
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('promo').style.display = 'block';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
